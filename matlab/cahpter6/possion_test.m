@@ -1,0 +1,14 @@
+clear;clc;
+m = 41;n = 81;
+u = ones(m,n);
+u(1,:) = 0;
+u(m,:) = 0;
+u(:,1) = 0;
+u(:,n) = 100;
+f = zeros(m,n);
+h = u(1,2)-u(1,1);
+u = gauss_omega_pde(u,f,h);
+x = linspace(0,20,n);
+y = linspace(0,10,m);
+[x,y] = meshgrid(x,y);
+surf(x,y,u);
