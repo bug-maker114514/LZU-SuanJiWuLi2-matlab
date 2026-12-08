@@ -28,10 +28,11 @@ loop = 0;
 pic = plot(nan,nan,'b-','LineWidth',1.5);
 xlim([-0.2,1.2]);
 ylim([-1.2,1.2]);
+grid on;
 time_title = title('time = 0.000000');
 while time < end_time
-    % 循环10次刷新一次图
-    if mod(loop,10)==0
+    % 循环20次刷新一次图
+    if mod(loop,20)==0
         set(pic,'XData',x,'YData',u_old);
         set(time_title,'String',sprintf('time = %f',time));
         drawnow;
