@@ -7,4 +7,5 @@ for i = 2:n
     A(i,i-1) = 1;
     A(i-1,i) = 1;
 end
-D = eigenvalue(A);
+[D,m] = eigenvalue(A);
+disp(D(1:m));

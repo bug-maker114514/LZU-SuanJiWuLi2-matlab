@@ -1,4 +1,4 @@
-function lambda = eigenvalue(A)
+function [lambda,i] = eigenvalue(A)
     n = length(A);
     I = eye(n);
     % 找搜索范围上下限
@@ -13,7 +13,7 @@ function lambda = eigenvalue(A)
         maxs(i) = A(i,i)+sum;
     end
     low = min(mins);
-    high = min(maxs);
+    high = max(maxs);
     % 在范围内搜索
     k = low;
     tol = 10^(-6);
@@ -31,6 +31,9 @@ function lambda = eigenvalue(A)
             if D_old*D_new < 0
                 k = k - dk;
                 dk = dk/2;
+            end
+            if k > high
+                break;
             end
         end
         if k > high

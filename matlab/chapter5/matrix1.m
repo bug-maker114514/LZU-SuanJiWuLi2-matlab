@@ -1,0 +1,30 @@
+clear;clc;
+A1 = [10,20,30,40]
+B1 = [5;6;7]
+A2 = 1:4
+B2 = 1:2:7
+A3 = linspace(10,100,5)
+A4 = logspace(0,3,4)
+A5 = [1,4,7;9,2,5;6,8,3]
+A6 = [1 4 7
+    9 2 5
+    6 8 3]
+A7(1,:) = 1:2:9
+A7(2,:) = 2:2:10
+A8(1,:) = linspace(1,2,3);
+A8(2,:) = linspace(3,4,3);
+A8(3,:) = linspace(5,6,3);
+A = zeros(3,3)
+A = eye(3)
+A = ones(3,3)
+A = magic(3)
+A = rand(3,3)
+B = A'
+C = transpose(A)
+A = 1:6
+B = reshape(A,2,3)
+C = reshape(B,1,6)
+D = diag(A)
+E = diag(D)
+L = tril(D)
+U = triu(D)
