@@ -2,18 +2,8 @@ function [lambda,i] = eigenvalue(A)
     n = length(A);
     I = eye(n);
     % 找搜索范围上下限
-    mins = zeros(1,n);
-    maxs = zeros(1,n);
-    for i = 1:n
-        sum = 0;
-        for j = [1:i-1,i+1:n]
-            sum = sum + abs(A(i,j));
-        end
-        mins(i) = A(i,i)-sum;
-        maxs(i) = A(i,i)+sum;
-    end
-    low = min(mins);
-    high = max(maxs);
+    low = -1;
+    high = 1000;
     % 在范围内搜索
     k = low;
     tol = 10^(-6);
