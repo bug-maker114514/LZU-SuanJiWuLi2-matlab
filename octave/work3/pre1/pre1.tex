@@ -1,0 +1,60 @@
+\documentclass{article}
+
+\usepackage{mathtools}
+\usepackage{xeCJK}
+\usepackage{amssymb}
+
+\begin{document}
+
+\section{把模型离散化}
+\subsection{原模型}
+
+\[\begin{cases}
+\cfrac{\partial u}{\partial t} = -\cfrac{1}{\varepsilon}u(u-1)(u-\cfrac{v+0.07}{0.84})+\nabla^2u\\
+\cfrac{\partial v}{\partial t} = f(u) - v\\
+\end{cases}\]
+
+\[
+f(u) = 
+\begin{cases}
+0\quad &,0\leq u\leq \cfrac{1}{3}\\
+1-6.75u(u-1)^2\quad &,\cfrac{1}{3}\leq u \leq  1\\
+1\quad &,u\geq 1\\
+\end{cases}\]
+
+至于$\varepsilon$的取值，决定解的样貌
+
+\begin{itemize}
+\item $0.01<\varepsilon<0.06$，稳定旋转螺旋波
+\item $\varepsilon=0.06$，'漫游'螺旋波
+\item $\varepsilon>0.07$，时空混沌
+\end{itemize}
+
+边界条件为$u$边界上方向导数为0
+\[\cfrac{\partial u}{\partial n} = 0\]
+
+\subsection{离散化}
+
+这里用下标表示网格位置(步长$h$)，上标表示时间次数(步长$\tau$)
+
+\vspace{\baselineskip}
+时间离散
+\[\cfrac{\partial u_{i,j}}{\partial t} = \cfrac{u_{i,j}^{k+1}-u_{i,j}^k}{\tau}\]
+$\cfrac{\partial v}{\partial t}$同理
+
+\vspace{\baselineskip}
+空间离散
+\[\nabla^2u^k = \cfrac{u^k_{i+1,j}+u^k_{i,j+1}+u^k_{i-1,j}+u^k_{i,j-1}-4u^k_{i,j}}{h^2}\]
+在边界上会超出数组范围，根据边界条件，超出的部分用相对边界对称的点替代
+
+\vspace{\baselineskip}
+再把剩下的多项式一并离散，直接带入$(i,j)$的具体值即可
+
+\vspace{\baselineskip}
+然后得到离散化后的公式
+\[\cfrac{u_{i,j}^{k+1}-u_{i,j}^k}{\tau} = -\cfrac{1}{\varepsilon}u_{i,j}^{k}(u_{i,j}^{k}-1)(u_{i,j}^{k}-\cfrac{v_{i,j}^{k}+0.07}{0.84})+\cfrac{u_{i+1,j}^k+u_{i,j+1}^{k}+u_{i-1,j}^{k}+u_{i,j-1}^{k}-4u_{i,j}^k}{h^2}\]
+\[\cfrac{u_{i,j}^{k+1}-u_{i,j}^k}{\tau} = f(u_{i,j}^k) - v_{i,j}^k\]
+
+显然可以根据$k$时刻的状态推导出$k+1$时刻的状态
+
+\end{document}
